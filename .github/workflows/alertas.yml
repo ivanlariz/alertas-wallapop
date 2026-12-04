@@ -4,7 +4,7 @@ on:
   schedule:
     # GitHub retrasa o se salta muchos disparos "cada 10 min", así que cada disparo arranca un bucle
     # que mira Wallapop cada 10 minutos durante horas; los disparos horarios solo sirven de relevo.
-    - cron: '7 6-21 * * *'
+    - cron: '7 8-20 * * *'
   workflow_dispatch:            # botón "Run workflow" para lanzarlo a mano
     inputs:
       prueba:
@@ -38,7 +38,7 @@ jobs:
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
         run: if [ -n "$ANTHROPIC_API_KEY" ]; then pip install -q anthropic; fi
-      - name: Buscar en Wallapop y avisar (cada 10 minutos)
+      - name: Buscar en Wallapop y avisar (cada 30 minutos, de 9 a 22 h)
         env:
           WATCHLIST_CSV_URL: ${{ secrets.WATCHLIST_CSV_URL }}
           GMAIL_USER: ${{ secrets.GMAIL_USER }}
@@ -57,7 +57,7 @@ jobs:
           while true; do
             t0=$(date +%s)
             # La primera vuelta de la mañana (7:xx en Madrid) mira también lo publicado durante la noche
-            if [ "$vuelta" = 0 ] && [ "$(TZ=Europe/Madrid date +%H)" = "07" ]; then export VENTANA_HORAS=9; else unset VENTANA_HORAS; fi
+            if [ "$vuelta" = 0 ] && [ "$(TZ=Europe/Madrid date +%H)" = "09" ]; then export VENTANA_HORAS=11; else unset VENTANA_HORAS; fi
             python3 alerta_wallapop.py || echo "vuelta $vuelta con error"
             git add vistos.json
             if ! git diff --cached --quiet; then
@@ -67,6 +67,6 @@ jobs:
             vuelta=$((vuelta+1))
             [ "$BUCLE" = 1 ] || break
             h=$(TZ=Europe/Madrid date +%-H)
-            if [ "$h" -ge 23 ] || [ "$h" -lt 7 ] || [ $(( $(date +%s) - inicio )) -gt 19800 ]; then break; fi
-            espera=$(( 600 - ($(date +%s) - t0) )); [ "$espera" -gt 0 ] && sleep "$espera"
+            if [ "$h" -ge 22 ] || [ "$h" -lt 9 ] || [ $(( $(date +%s) - inicio )) -gt 19800 ]; then break; fi
+            espera=$(( 1800 - ($(date +%s) - t0) )); [ "$espera" -gt 0 ] && sleep "$espera"
           done
