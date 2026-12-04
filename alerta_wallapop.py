@@ -616,7 +616,7 @@ def main():
     avisos = []
     # MODO RETRO: juegos y consolas de Mega Drive, Super Nintendo, Game Boy, GBA, PS1 y PS2, completos y PAL España.
     # La hoja de vigilancia (PS5, Switch 2, portátiles…) queda en pausa mientras MODO_RETRO sea True.
-    lista = [] if MODO_RETRO else leer_vigilancia()
+    lista = leer_vigilancia()  # la hoja (PS5, Switch 2, Xbox...) se vigila también en modo retro
     if MODO_RETRO:
         import retro
         nuevos = retro.buscar_nuevos(get_json, LAT, LON)
