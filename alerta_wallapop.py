@@ -28,6 +28,8 @@ LAT, LON = 40.4168, -3.7038          # Madrid, donde vive Iván (Wallapop exige 
 # Hoja "Alertas Wallapop RetrodelNorte", pestaña Vigilancia, publicada como CSV
 HOJA_CSV = ('https://docs.google.com/spreadsheets/d/e/2PACX-1vS7XKyB2snAKjoa70AH0m5twsE7cwms92L6kPMNKzXddXrK73F9EMhVpy37Fp39iLEUV8ti12jo5Avh'
             '/pub?gid=0&single=true&output=csv')
+SOLO_CAZA = True                     # True: solo avisa de lo que deja margen frente a ventas reales de tiendas (ver caza.py);
+                                     # no usa la hoja de vigilancia ni el modo retro general. False: como antes
 MODO_RETRO = True                    # True: solo retro completo PAL España (ver retro.py); False: hoja de vigilancia
 VENTANA = float(os.environ.get('VENTANA_HORAS', '3'))
 
@@ -371,7 +373,7 @@ def ficha_auto(a):
     vd = a.get('vend') or {'dias': None, 'reviews': 0, 'ventas': 0, 'denuncias': 0, 'rojas': []}
     d, r, ven, den = vd['dias'], vd['reviews'], vd['ventas'], vd['denuncias']
     vis, fav, conv = senales(it['id'])
-    avisos = []
+    avisos = list(a.get('dudas') or [])
     slug = set(nn(re.sub(r'-\d+$', '', it['web_slug'])).split())
     tit = {w for w in nn(it['title']).split() if len(w) > 2}
     if tit and not slug & tit:
@@ -416,6 +418,8 @@ def ficha_auto(a):
             veredicto = f'OFRECER {eur(oferta, 0)}' + ('' if envio else ' (recogida en mano)')
     else:
         veredicto = 'VERIFICAR antes: pide una foto real con su nombre y paga dentro de Wallapop'
+    if a.get('dudas') and veredicto.startswith('COMPRAR'):
+        veredicto = 'BUEN PRECIO: confirma la versión antes de pagar'
     ritmo = interes(vis, fav) + ('; muchas conversaciones, se irá rápido' if conv >= 5 else '')
     motivo = (f'BAJADA de {eur(a["antes"], 0)} a {eur(precio, 0)}' if a.get('antes') else f'Nuevo · publicado {hace}')
     return {
@@ -616,10 +620,29 @@ def main():
     avisos = []
     # MODO RETRO: juegos y consolas de Mega Drive, Super Nintendo, Game Boy, GBA, PS1 y PS2, completos y PAL España.
     # La hoja de vigilancia (PS5, Switch 2, portátiles…) queda en pausa mientras MODO_RETRO sea True.
-    lista = leer_vigilancia()  # la hoja (Switch 2, Xbox...) se vigila también en modo retro
+    if SOLO_CAZA:
+        import caza
+        try:
+            print('Ventas de tiendas nuevas:', caza.actualizar())
+        except Exception as e:
+            print('Aviso: no se pudieron actualizar las ventas:', type(e).__name__)
+        refs, mirados = caza.tabla(), caza.buscar()
+        for it in mirados:
+            iid, precio = it['id'], it['price']['amount']
+            antes = vistos.get(iid)
+            nuevo = antes is None and ahora - it['created_at'] < VENTANA * 3600 * 1000
+            bajada = antes is not None and precio < antes - 0.5
+            vistos[iid] = precio
+            if primera or not (nuevo or bajada):
+                continue
+            d = caza.valorar(it, refs)
+            if d:
+                avisos.append({'it': it, 'v': d['v'], 'retro': d, **({'antes': antes} if bajada else {})})
+        print(f'Caza: {len(mirados)} anuncios comparados con {len(refs)} productos vendidos')
+    lista = [] if SOLO_CAZA else leer_vigilancia()  # la hoja (Switch 2, Xbox...) se vigila también en modo retro
     # Iván (10/12): no quiere más avisos de PS5, aunque estén en la hoja
     lista = [v for v in lista if not re.search(r' (ps5|ps 5|playstation 5|play station 5|playstation5) ', nn(v['busco']))]
-    if MODO_RETRO:
+    if MODO_RETRO and not SOLO_CAZA:
         import retro
         nuevos = retro.buscar_nuevos(get_json, LAT, LON)
         for tipo, it in nuevos:
@@ -679,6 +702,10 @@ def main():
             d = a.get('retro')
             if d and not (d['dice_completo'] and d['esp_confirmado']):
                 f = a['fotos'] or {}
+                if SOLO_CAZA and not a['fotos'] and d['dice_completo']:
+                    a['dudas'] = ['no consta que sea PAL España: pide foto de la contraportada']   # sin análisis de fotos
+                    buenos.append(a)
+                    continue
                 if not d['dice_completo'] and f.get('completo') != 'si':
                     print('Descartado: las fotos no confirman que esté completo:', a['it']['title'])
                     continue
@@ -690,7 +717,8 @@ def main():
             fichas = [ficha_auto(a) for a in buenos]
             nombres = ', '.join(sorted({a['v']['busco'] for a in buenos}))[:110]
             enviar(fichas, f'🔔 Wallapop: {len(fichas)} aviso(s) – {nombres}',
-                   ('Retro completo PAL España recién subido (o rebajado) por debajo de su precio de mercado, con mi valoración.' if MODO_RETRO else 'Anuncios recién subidos (o rebajados) que cumplen tu lista de vigilancia, con mi valoración.'))
+                   ('Recién subido (o rebajado) por debajo de lo que lo han vendido las tiendas, con envío y protección ya contados.' if SOLO_CAZA else
+                    'Retro completo PAL España recién subido (o rebajado) por debajo de su precio de mercado, con mi valoración.' if MODO_RETRO else 'Anuncios recién subidos (o rebajados) que cumplen tu lista de vigilancia, con mi valoración.'))
     if len(vistos) > 20000:                       # recorta la memoria si crece demasiado
         vistos = dict(list(vistos.items())[-15000:])
     json.dump(vistos, open(VISTOS, 'w'), separators=(',', ':'))

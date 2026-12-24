@@ -44,6 +44,7 @@ jobs:
           GMAIL_USER: ${{ secrets.GMAIL_USER }}
           GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
           ALERT_TO: ${{ secrets.ALERT_TO }}
+          REVENDEDORES: ${{ secrets.REVENDEDORES }}
           PRUEBA: ${{ github.event.inputs.prueba == 'SI' && '1' || '0' }}
           CONSEJOS: ${{ github.event.inputs.consejos }}
           TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
@@ -59,7 +60,7 @@ jobs:
             # La primera vuelta de la mañana (7:xx en Madrid) mira también lo publicado durante la noche
             if [ "$vuelta" = 0 ] && [ "$(TZ=Europe/Madrid date +%H)" = "09" ]; then export VENTANA_HORAS=11; else unset VENTANA_HORAS; fi
             python3 alerta_wallapop.py || echo "vuelta $vuelta con error"
-            git add vistos.json
+            git add vistos.json referencias.json
             if ! git diff --cached --quiet; then
               git commit -m "vistos" -q
               for i in 1 2 3; do git pull -q --rebase -X theirs origin main && git push -q && break; sleep 5; done
