@@ -77,6 +77,8 @@ def get_json(url):
             return json.load(urllib.request.urlopen(urllib.request.Request(url, headers=H), timeout=25))
         except Exception as e:
             err = e
+            if getattr(e, 'code', 0) in (403, 429):        # nos está frenando: no se insiste
+                break
             time.sleep(3 * (intento + 1))
     print('ERROR', url[:120], err, file=sys.stderr)
     return None

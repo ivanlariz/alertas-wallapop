@@ -305,11 +305,11 @@ def lote(it, refs):
 
 def buscar(paginas=1, orden='newest'):
     vistos, out = set(), []
-    tareas = [q for _, _, _, qs in PLATAFORMAS for q in qs[:2]]
-    tareas += [f'lote juegos {qs[0]}' for _, _, _, qs in PLATAFORMAS] + ['lote videojuegos', 'coleccion videojuegos', 'lote juegos retro']
+    tareas = [q for _, _, _, qs in PLATAFORMAS for q in qs[:1]]
+    tareas += ['lote videojuegos', 'coleccion videojuegos', 'lote juegos retro']
     fallos = 0
     for q in tareas:
-        if fallos >= 2:                                    # Wallapop está frenando: se deja para la vuelta siguiente
+        if fallos >= 1:                                    # Wallapop está frenando: se deja para la vuelta siguiente
             print('Aviso: Wallapop no responde, vuelta incompleta')
             break
         p = {'keywords': q, 'latitude': aw.LAT, 'longitude': aw.LON, 'order_by': orden, 'source': 'search_box',
@@ -324,9 +324,9 @@ def buscar(paginas=1, orden='newest'):
             nxt = ((d or {}).get('meta') or {}).get('next_page')
             if not nxt or i == paginas - 1:
                 break
-            time.sleep(0.9)
+            time.sleep(2)
             d = aw.get_json('https://api.wallapop.com/api/v3/search?' + urllib.parse.urlencode({'next_page': nxt}))
-        time.sleep(0.9)
+        time.sleep(2)
     return out
 
 
@@ -339,6 +339,7 @@ def valorar(it, refs):
     if not d or d.get('lote'):
         return d
     r, v = d['ref'], d['v']
+    time.sleep(1)
     otros = competencia(it, r)
     if otros:
         v['nota'] += f'; ahora hay {len(otros)} más completos, desde {aw.eur(otros[0], 0)}'
