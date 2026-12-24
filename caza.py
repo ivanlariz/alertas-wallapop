@@ -174,14 +174,18 @@ def tabla():
         vs.sort()
         out.append({'plat': p, 'ws': ws, 'nums': num, 'corto': corto(usar[-1][3]), 'lista': usar[-1][4], 'titulo': usar[-1][3], 'n': len(usar),
                     'venta': round(statistics.median(v[1] for v in usar), 2), 'origen': 'es' if es else 'fr',
-                    'ultima': max(v[0] for v in usar)})
+                    'ultima': max(v[0] for v in usar), 'ventas': [v[:3] for v in reversed(vs)]})
     return out
 
 
-def descripcion_ref(r):
-    d = r['ultima'][8:] + '/' + r['ultima'][5:7]
-    quien = 'tiendas españolas en Wallapop' if r['origen'] == 'es' else 'tienda francesa en eBay'
-    return f"vendido {r['n']} {'vez' if r['n'] == 1 else 'veces'} por {quien} a {aw.eur(r['venta'])} (última {d})"
+DONDE = {'es': 'Wallapop, tienda española', 'fr': 'eBay, tienda francesa'}
+
+
+def descripcion_ref(r, n=3):
+    """Dónde y cuándo se vendió, venta a venta: «149 € el 18/12/2026 (Wallapop, tienda española)»."""
+    out = [f"{aw.eur(p)} el {f[8:10]}/{f[5:7]}/{f[:4]} ({DONDE[o]})" for f, p, o in r['ventas'][:n]]
+    mas = len(r['ventas']) - n
+    return '; '.join(out) + (f' y {mas} más' if mas > 0 else '')
 
 
 def coste(it):
@@ -249,7 +253,7 @@ def suelto(it, refs):
         if venta - c < objetivo or it['price']['amount'] < r['venta'] * 0.1:
             return None
         return {'v': {'busco': f"juego {NOMBRES[plat]}", 'max': int((venta - 15 - 5) / 1.05) if venta < 85 else int((venta / 1.3 - 5) / 1.05),
-                      'venta': round(venta, 2), 'margen_obj': objetivo, 'nota': descripcion_ref(r)},
+                      'venta': round(venta, 2), 'margen_obj': objetivo, 'vendido': descripcion_ref(r), 'nota': ''},
                 'dice_completo': moderno or es_completo(full), 'esp_confirmado': R.es_espanol(raw, full), 'margen': venta - c, 'ref': r}
     return None
 
@@ -296,10 +300,11 @@ def lote(it, refs):
     c = coste(it) + (3 if len(hallados) > 3 else 0)        # los lotes pesan más
     if venta - c < max(30, c * 0.3):
         return None
-    lista = ', '.join(f"{r['titulo'][:32]} {aw.eur(r['venta'], 0)}" for r in sorted(hallados, key=lambda r: -r['venta'])[:6])
-    return {'v': {'busco': 'lote', 'max': int((venta / 1.3 - 8) / 1.05), 'venta': round(venta, 2), 'margen_obj': 30,
-                  'nota': f"reconozco {len(hallados)} juego(s) con venta real: {lista}" +
-                          ('' if completos else '. Valorados al 40 % porque no dice que estén completos')},
+    orden = sorted(hallados, key=lambda r: -r['venta'])
+    lista = '; '.join(f"{r['titulo'][:32].strip()} {descripcion_ref(r, 1)}" for r in orden[:5]) + (f' y {len(orden) - 5} juegos más' if len(orden) > 5 else '')
+    return {'v': {'busco': 'lote', 'max': int((venta / 1.3 - 8) / 1.05), 'venta': round(venta, 2), 'margen_obj': 30, 'vendido': lista,
+                  'nota': f"reconozco {len(hallados)} juego(s) con venta real" +
+                          ('' if completos else ', valorados al 40 % porque no dice que estén completos')},
             'dice_completo': True, 'esp_confirmado': True, 'margen': venta - c, 'lote': True, 'completos': completos}
 
 
@@ -342,7 +347,7 @@ def valorar(it, refs):
     time.sleep(1)
     otros = competencia(it, r)
     if otros:
-        v['nota'] += f'; ahora hay {len(otros)} más completos, desde {aw.eur(otros[0], 0)}'
+        v['nota'] += f'ahora hay {len(otros)} más completos, desde {aw.eur(otros[0], 0)}'
     if len(otros) >= 2:                                    # vender por encima del segundo más barato es difícil
         v['venta'] = round(min(v['venta'], otros[1] * 0.95), 2)
     d['margen'] = v['venta'] - coste(it)

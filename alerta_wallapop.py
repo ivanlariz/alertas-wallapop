@@ -430,6 +430,7 @@ def ficha_auto(a):
         'precio': precio, 'envio': envio, 'ciudad': (it.get('location') or {}).get('city', ''),
         'cabecera': f'{motivo} · alerta «{v["busco"]}» ≤ {eur(v["max"], 0)}',
         'lineas': [
+            ('Se vendió por', v.get('vendido') or ''),
             ('Anuncio', (it.get('description') or '').replace('\n', ' ')[:220]),
             ('Vendedor', f'{antiguedad(d)}, {r or 0} valoraciones, {ven or 0} ventas' + (f', {den} denuncias' if den else ', sin denuncias')
              + (', con foto' if vd.get('foto') else ', sin foto') + (', DNI verificado' if vd.get('dni') else '')),
@@ -439,7 +440,7 @@ def ficha_auto(a):
                        + {'pal_esp': ' · versión PAL España', 'pal_eur_multi': ' · PAL Europa con español'}.get(fotos.get('version'), ''))
              if fotos else ''),
             ('Señales', f'{vis} visitas, {fav} favoritos, {conv} conversaciones → {ritmo}'),
-            ('Ritmo', ritmo_venta(it)),
+            ('Ritmo', '' if v.get('vendido') else ritmo_venta(it)),   # ese ritmo es de consolas, no de juegos
         ],
         'avisos': avisos, 'veredicto': veredicto,
     }
