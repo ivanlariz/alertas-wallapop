@@ -9,6 +9,7 @@ Las de eBay se añaden a mano: eBay no deja consultarlas desde aquí.
 Un anuncio suelto avisa si precio + protección + envío deja margen vendiéndolo a la mediana de esas ventas.
 Un lote avisa si solo con los juegos reconocidos en el texto ya hay margen (lo no reconocido cuenta como 0 €).
 """
+import math
 import json, os, re, statistics, time, urllib.parse
 
 import alerta_wallapop as aw
@@ -18,7 +19,7 @@ import revendedores as RV
 AQUI = os.path.dirname(os.path.abspath(__file__))
 REFS = os.path.join(AQUI, 'referencias.json')
 DIAS_REF = 150
-SOLO_ENVIO = True                    # Iván (24/12): siempre con envío, da igual lo lejos que esté; nada de quedar en persona
+KM_EN_MANO = 30                      # Iván (24/12): con envío, da igual lo lejos que esté; en mano, solo Madrid y alrededores
 nn = aw.nn
 
 # Plataformas: las de revendedores.py más estas. Van delante las que podrían confundirse con otra.
@@ -330,8 +331,10 @@ def buscar(paginas=1, orden='newest'):
 
 
 def valorar(it, refs):
-    if SOLO_ENVIO and not (it.get('shipping') or {}).get('user_allows_shipping'):
-        return None
+    if not (it.get('shipping') or {}).get('user_allows_shipping'):
+        l = it.get('location') or {}
+        if l.get('latitude') is None or math.hypot((l['latitude'] - aw.LAT) * 111, (l['longitude'] - aw.LON) * 85) > KM_EN_MANO:
+            return None
     d = lote(it, refs) or suelto(it, refs)
     if not d or d.get('lote'):
         return d
