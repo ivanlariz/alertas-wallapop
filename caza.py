@@ -125,6 +125,8 @@ def venta_util(titulo, desc, precio):
         return None
     if re.search(R.EXCLUIR_TITULO, t) or re.search(R.EXCLUIR_TEXTO, full) or re.search(R.INCOMPLETO, full):
         return None
+    if re.search(r' (precintado|precintada|sellado|sellada|a estrenar|sin abrir) ', full):   # lo precintado se vende mucho más caro
+        return None
     if re.search(R.ESP_NO, re.sub(R.QUITAR_ESP, ' ', full)):
         return None
     if re.search(r' (consola|console|expansion pak|pikachu edition|demo|edicion coleccionista|coleccionista|collector|limitada|edicion plata) ', t):
