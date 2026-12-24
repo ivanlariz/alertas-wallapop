@@ -1,7 +1,7 @@
 """Caza de chollos: compara cada anuncio nuevo de Wallapop con lo que las tiendas han VENDIDO de verdad.
 
 referencias.json guarda ventas reales sin nombres de vendedores ni enlaces (el repositorio es público):
-  [plataforma, título, precio, fecha AAAA-MM-DD, origen]   origen: 'es' = tienda o revendedor español en Wallapop,
+  [plataforma, título, precio, fecha AAAA-MM-DD, origen, versión]   origen: 'es' = tienda o revendedor español en Wallapop,
                                                            'fr' = tienda francesa en eBay
 Las ventas españolas se actualizan solas cada 8 h con las valoraciones de los revendedores (secreto REVENDEDORES).
 Las de eBay se añaden a mano: eBay no deja consultarlas desde aquí.
@@ -134,6 +134,11 @@ def venta_util(titulo, desc, precio):
     return plataforma(t) if [w for w in palabras(titulo) if len(w) > 2] else None
 
 
+def version(texto):
+    """Versión que declara el anuncio vendido: 'PAL España' o '' si no lo dice (las de otros países ya se descartan)."""
+    return 'PAL España' if re.search(R.ESP_SI, nn(texto)) or '🇪🇸' in texto else ''
+
+
 def actualizar():
     """Añade las ventas nuevas de los revendedores (como mucho cada 8 h). Devuelve cuántas."""
     ids, r = RV.ids_revendedores(), cargar()
@@ -150,7 +155,7 @@ def actualizar():
             f = time.strftime('%Y-%m-%d', time.localtime(x['review']['date'] / 1000))
             if p and (p, nn(d['titulo']), f) not in ya:
                 ya.add((p, nn(d['titulo']), f))
-                r['ventas'].append([p, d['titulo'], d['precio'], f, 'es'])
+                r['ventas'].append([p, d['titulo'], d['precio'], f, 'es', version(d['titulo'] + ' ' + d['desc'])])
                 n += 1
             time.sleep(0.3)
     lim = time.strftime('%Y-%m-%d', time.localtime(time.time() - DIAS_REF * 86400))
@@ -163,10 +168,10 @@ def actualizar():
 def tabla():
     """Un producto por plataforma + palabras + número, con la mediana vendida. Las ventas españolas mandan sobre las francesas."""
     g = {}
-    for p, tit, precio, f, o in cargar()['ventas']:
+    for p, tit, precio, f, o, *ver in cargar()['ventas']:
         w = palabras(tit)
         if w:
-            g.setdefault((p, frozenset(w), frozenset(nums(tit))), []).append((f, precio, o, tit, w))
+            g.setdefault((p, frozenset(w), frozenset(nums(tit))), []).append((f, precio, o, tit, w, ver[0] if ver else ''))
     out = []
     for (p, ws, num), vs in g.items():
         es = [v for v in vs if v[2] == 'es']
@@ -174,7 +179,7 @@ def tabla():
         vs.sort()
         out.append({'plat': p, 'ws': ws, 'nums': num, 'corto': corto(usar[-1][3]), 'lista': usar[-1][4], 'titulo': usar[-1][3], 'n': len(usar),
                     'venta': round(statistics.median(v[1] for v in usar), 2), 'origen': 'es' if es else 'fr',
-                    'ultima': max(v[0] for v in usar), 'ventas': [v[:3] for v in reversed(vs)]})
+                    'ultima': max(v[0] for v in usar), 'ventas': [v[:3] + (v[5],) for v in reversed(vs)]})
     return out
 
 
@@ -183,7 +188,7 @@ DONDE = {'es': 'Wallapop, tienda española', 'fr': 'eBay, tienda francesa'}
 
 def descripcion_ref(r, n=3):
     """Dónde y cuándo se vendió, venta a venta: «149 € el 18/12/2026 (Wallapop, tienda española)»."""
-    out = [f"{aw.eur(p)} el {f[8:10]}/{f[5:7]}/{f[:4]} ({DONDE[o]})" for f, p, o in r['ventas'][:n]]
+    out = [f"{aw.eur(p)} el {f[8:10]}/{f[5:7]}/{f[:4]} ({DONDE[o]}, {ver or 'no indica la versión'})" for f, p, o, ver in r['ventas'][:n]]
     mas = len(r['ventas']) - n
     return '; '.join(out) + (f' y {mas} más' if mas > 0 else '')
 

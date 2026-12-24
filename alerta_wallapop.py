@@ -229,7 +229,9 @@ def vendedor(uid):
         rojas.append('identidad sin verificar')
     if not v['movil']:
         rojas.append('móvil sin verificar')
-    if v['denuncias'] >= 5:
+    # Quien vende mucho acumula denuncias: solo cuentan si son muchas para lo que ha vendido
+    v['mal_denunciado'] = v['denuncias'] >= 5 and v['denuncias'] > 0.15 * v['ventas']
+    if v['mal_denunciado']:
         rojas.append(f'{v["denuncias"]} denuncias')
     v['rojas'] = rojas
     return v
@@ -244,7 +246,9 @@ def sospechoso(v, precio):
         return True                                    # cuenta recién creada sin valoraciones
     if not v['reviews'] and precio >= 250:
         return True                                    # artículos caros: solo vendedores con alguna valoración
-    graves = sum([nuevo, not v['reviews'], not v['foto'], not v['dni'], v['denuncias'] >= 5])
+    if v['ventas'] < 5 and (v['mal_denunciado'] or not (v['dni'] or v['movil'])):
+        return True                                    # casi sin ventas y además denunciado o sin verificar
+    graves = sum([nuevo, not v['reviews'], not v['foto'], not v['dni'], v['mal_denunciado']])
     return graves >= 3
 
 
@@ -405,14 +409,14 @@ def ficha_auto(a):
         numeros += f' · venta ~{eur(venta, 0)} · <b>margen ~{eur(margen, 0)}</b>'
     # Veredicto automático
     objetivo = v.get('margen_obj') or 25
-    fiable = (r or 0) >= 3 and den < 5 and len(vd.get('rojas', [])) <= 1
+    fiable = (r or 0) >= 3 and not vd.get('mal_denunciado') and len(vd.get('rojas', [])) <= 1
     if fotos and fotos.get('estado') in ('regular', 'malo') and margen is not None:
         margen -= 15                       # descuento por estado estético
     if lejos:
         veredicto = 'DESCARTAR salvo que pida envío: solo en mano y lejos de Madrid'
     elif margen is not None and margen >= objetivo and fiable:
         veredicto = 'COMPRAR' + (' rápido' if conv >= 5 else '') + ('' if envio else ' (recogida en mano)')
-    elif margen is not None and (r or 0) >= 1 and den < 5 and margen >= objetivo * 0.6:
+    elif margen is not None and (r or 0) >= 1 and not vd.get('mal_denunciado') and margen >= objetivo * 0.6:
         oferta = int((precio - max(0, objetivo - margen)) // 5 * 5)
         if oferta >= precio:
             veredicto = 'COMPRAR, pagando dentro de Wallapop (vendedor con poco historial)'
@@ -703,12 +707,12 @@ def main():
                 print('Descartado por las fotos:', a['it']['title'], '-', a['fotos'].get('resumen'))
                 continue
             d = a.get('retro')
+            # Un vendedor con pocas ventas que pide menos del 40 % de su valor casi siempre es timo o copia
+            if SOLO_CAZA and d and not d.get('lote') and a['vend']['ventas'] < 10 and a['it']['price']['amount'] < 0.4 * a['v']['venta']:
+                print('Descartado: demasiado barato para un vendedor casi sin ventas:', a['it']['title'])
+                continue
             if d and not (d['dice_completo'] and d['esp_confirmado']):
                 f = a['fotos'] or {}
-                if SOLO_CAZA and not a['fotos'] and d['dice_completo']:
-                    a['dudas'] = ['no consta que sea PAL España: pide foto de la contraportada']   # sin análisis de fotos
-                    buenos.append(a)
-                    continue
                 if not d['dice_completo'] and f.get('completo') != 'si':
                     print('Descartado: las fotos no confirman que esté completo:', a['it']['title'])
                     continue
