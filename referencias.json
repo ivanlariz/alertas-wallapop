@@ -1,4 +1,4 @@
-{"ultima": 1798119616, "ventas": [
+{"ultima": 1798157064, "ventas": [
 ["3ds", "Donkey Kong Country Returns 3D Nintendo 3DS", 16.0, "2026-11-18", "es", ""],
 ["3ds", "Megaman Legacy Collection Nintendo 3DS", 35.0, "2026-11-11", "es", ""],
 ["3ds", "Pokémon: Zafiro Alfa", 40.0, "2026-12-16", "fr", "PAL"],
@@ -251,5 +251,10 @@
 ["xbox", "Jade Empire Xbox", 35.0, "2026-11-03", "es", ""],
 ["xbox", "Splatterhouse", 90.0, "2026-12-20", "fr", "PAL"],
 ["xbox", "The Castle of Shikigami / Shikigami No Shiro XBOX", 39.95, "2026-12-23", "es", ""],
-["xbox", "Turok Xbox 360 Shooter", 15.0, "2026-11-16", "es", ""]
+["xbox", "Turok Xbox 360 Shooter", 15.0, "2026-11-16", "es", ""],
+["snes", "Super Metroid SNES PAL esp", 200.0, "2026-12-24", "es", "PAL España"],
+["md", "Streets of Rage Sega Megadrive", 79.95, "2026-12-24", "es", ""],
+["md", "🇪🇸 Sonic the Hedgehog 2 SEGA Mega Drive", 35.0, "2026-12-24", "es", "PAL España"],
+["sw", "The Legend of Zelda: Echoes of Wisdom (Switch)", 30.0, "2026-12-24", "es", "PAL España"],
+["xbox", "Grand Theft Auto: San Andreas (Xbox)", 35.0, "2026-12-24", "es", ""]
 ]}
