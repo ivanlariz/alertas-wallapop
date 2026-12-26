@@ -1,4 +1,4 @@
-{"ultima": 1798213128, "ventas": [
+{"ultima": 1798296673, "ventas": [
 ["3ds", "Donkey Kong Country Returns 3D Nintendo 3DS", 16.0, "2026-11-18", "es", ""],
 ["3ds", "Megaman Legacy Collection Nintendo 3DS", 35.0, "2026-11-11", "es", ""],
 ["3ds", "Pokémon: Zafiro Alfa", 40.0, "2026-12-16", "fr", "PAL"],
@@ -259,5 +259,7 @@
 ["xbox", "Grand Theft Auto: San Andreas (Xbox)", 35.0, "2026-12-24", "es", ""],
 ["wiiu", "The Legend of Zelda: Twilight Princess HD Wii U", 180.0, "2026-12-25", "es", "PAL España"],
 ["sw", "Hogwarts Legacy Nintendo Switch", 21.0, "2026-12-25", "es", "PAL España"],
-["wii", "Super Paper Mario - Wii", 15.0, "2026-12-25", "es", ""]
+["wii", "Super Paper Mario - Wii", 15.0, "2026-12-25", "es", ""],
+["xbox", "Capcom Digital Collection (Xbox 360)", 65.0, "2026-12-26", "es", ""],
+["sw", "TY the Tasmanian Tiger Bush Rescue Bundle Switch", 30.0, "2026-12-25", "es", "PAL España"]
 ]}
