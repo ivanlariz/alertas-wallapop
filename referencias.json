@@ -1,4 +1,4 @@
-{"ultima": 1798384557, "ventas": [
+{"ultima": 1798484081, "ventas": [
 ["3ds", "Donkey Kong Country Returns 3D Nintendo 3DS", 16.0, "2026-11-18", "es", ""],
 ["3ds", "Megaman Legacy Collection Nintendo 3DS", 35.0, "2026-11-11", "es", ""],
 ["3ds", "Pokémon: Zafiro Alfa", 40.0, "2026-12-16", "fr", "PAL"],
@@ -261,5 +261,13 @@
 ["sw", "Hogwarts Legacy Nintendo Switch", 21.0, "2026-12-25", "es", "PAL España"],
 ["wii", "Super Paper Mario - Wii", 15.0, "2026-12-25", "es", ""],
 ["xbox", "Capcom Digital Collection (Xbox 360)", 65.0, "2026-12-26", "es", ""],
-["sw", "TY the Tasmanian Tiger Bush Rescue Bundle Switch", 30.0, "2026-12-25", "es", "PAL España"]
+["sw", "TY the Tasmanian Tiger Bush Rescue Bundle Switch", 30.0, "2026-12-25", "es", "PAL España"],
+["wii", "Wii Mario Party 8 - Nintendo", 15.0, "2026-12-27", "es", ""],
+["sw", "🇪🇸 Donkey Kong Country: Tropical Freeze Switch", 30.0, "2026-12-28", "es", "PAL España"],
+["gc", "Star Wars Rebel Strike (GameCube)", 25.0, "2026-12-28", "es", "PAL España"],
+["md", "Kid Chameleon Sega Mega Drive Cartucho", 35.0, "2026-12-28", "es", ""],
+["snes", "Super Nintendo Classic Mini", 81.0, "2026-12-28", "es", ""],
+["wii", "Wii Party", 16.0, "2026-12-27", "es", ""],
+["ps2", "Grand Theft Auto: San Andreas (PS2)", 35.0, "2026-12-28", "es", ""],
+["n64", "Wave Race 64 (Nintendo 64)", 49.0, "2026-12-28", "es", ""]
 ]}
