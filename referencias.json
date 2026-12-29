@@ -1,4 +1,4 @@
-{"ultima": 1798484081, "ventas": [
+{"ultima": 1798561651, "ventas": [
 ["3ds", "Donkey Kong Country Returns 3D Nintendo 3DS", 16.0, "2026-11-18", "es", ""],
 ["3ds", "Megaman Legacy Collection Nintendo 3DS", 35.0, "2026-11-11", "es", ""],
 ["3ds", "Pokémon: Zafiro Alfa", 40.0, "2026-12-16", "fr", "PAL"],
@@ -269,5 +269,15 @@
 ["snes", "Super Nintendo Classic Mini", 81.0, "2026-12-28", "es", ""],
 ["wii", "Wii Party", 16.0, "2026-12-27", "es", ""],
 ["ps2", "Grand Theft Auto: San Andreas (PS2)", 35.0, "2026-12-28", "es", ""],
-["n64", "Wave Race 64 (Nintendo 64)", 49.0, "2026-12-28", "es", ""]
+["n64", "Wave Race 64 (Nintendo 64)", 49.0, "2026-12-28", "es", ""],
+["ps2", "PS2 Splatter Master", 40.0, "2026-12-28", "es", ""],
+["gb", "Alone in the Dark: The New Nightmare (GBC)", 30.0, "2026-12-29", "es", "PAL España"],
+["md", "Quackshot Starring Donald Duck - Sega Mega Drive", 25.0, "2026-12-29", "es", ""],
+["psp", "Patapon 2 (PSP) PAL ESPAÑA", 70.0, "2026-12-29", "es", "PAL España"],
+["sw", "Nintendo Switch Digimon Survive", 20.0, "2026-12-29", "es", ""],
+["md", "Dragon Ball Z: L'Appel du Destin (Mega Drive)", 54.0, "2026-12-29", "es", "PAL España"],
+["3ds", "New Nintendo 3DS XL", 339.99, "2026-12-29", "es", ""],
+["n64", "Donkey Kong 64 Firmado David Wise (Nintendo 64)", 179.0, "2026-12-29", "es", ""],
+["sw", "Baldo: The Guardian Owls Nintendo Switch", 18.0, "2026-12-29", "es", ""],
+["wii", "Metal Slug Anthology (Nintendo Wii)", 39.0, "2026-12-28", "es", ""]
 ]}
