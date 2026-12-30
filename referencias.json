@@ -1,4 +1,4 @@
-{"ultima": 1798561651, "ventas": [
+{"ultima": 1798646359, "ventas": [
 ["3ds", "Donkey Kong Country Returns 3D Nintendo 3DS", 16.0, "2026-11-18", "es", ""],
 ["3ds", "Megaman Legacy Collection Nintendo 3DS", 35.0, "2026-11-11", "es", ""],
 ["3ds", "Pokémon: Zafiro Alfa", 40.0, "2026-12-16", "fr", "PAL"],
@@ -279,5 +279,23 @@
 ["3ds", "New Nintendo 3DS XL", 339.99, "2026-12-29", "es", ""],
 ["n64", "Donkey Kong 64 Firmado David Wise (Nintendo 64)", 179.0, "2026-12-29", "es", ""],
 ["sw", "Baldo: The Guardian Owls Nintendo Switch", 18.0, "2026-12-29", "es", ""],
-["wii", "Metal Slug Anthology (Nintendo Wii)", 39.0, "2026-12-28", "es", ""]
+["wii", "Metal Slug Anthology (Nintendo Wii)", 39.0, "2026-12-28", "es", ""],
+["ps1", "Mission Impossible  PlayStation PS1", 29.95, "2026-12-29", "es", "PAL España"],
+["md", "Toy Story (Sega Mega Drive)", 34.0, "2026-12-30", "es", "PAL España"],
+["ps2", "Ico (PlayStation 2) pal españa", 70.0, "2026-12-30", "es", "PAL España"],
+["gba", "Nintendo Game Boy Advance SP Plateada TRIBAL", 80.0, "2026-12-30", "es", "PAL España"],
+["sw", "WarioWare: Move It! (Nintendo Switch)", 20.0, "2026-12-30", "es", "PAL España"],
+["md", "Phelios (Sega Mega Drive)", 58.0, "2026-12-30", "es", "PAL España"],
+["ps2", "Metal Gear Solid 3: Snake Eater (PS2)", 17.0, "2026-12-30", "es", "PAL España"],
+["snes", "Super Nintendo (SNES) CON CABLEADO", 72.0, "2026-12-30", "es", ""],
+["ms", "Ace of Aces (Sega Master System)", 18.0, "2026-12-29", "es", "PAL España"],
+["nes", "Little Nemo: The Dream Master (NES)", 18.0, "2026-12-30", "es", ""],
+["gb", "Quien Engaño a Roger Rabbit Game Boy", 129.0, "2026-12-30", "es", ""],
+["sw", "Unicorn Overlord - Nintendo Switch", 139.0, "2026-12-30", "es", ""],
+["ps3", "Time Crisis: Razing Storm (PS3)", 15.0, "2026-12-30", "es", ""],
+["wiiu", "Bayonetta Wii U", 19.0, "2026-12-29", "es", ""],
+["sw", "Hyrule Warriors: Definitive Edition Switch", 38.0, "2026-12-29", "es", ""],
+["snes", "Nintendo Super Nintendo Classic Mini", 129.0, "2026-12-29", "es", ""],
+["sw", "Cotton Guardian Force Saturn Tribute Switch", 29.0, "2026-12-29", "es", ""],
+["mcd", "Tomcat Alley Mega-CD", 39.0, "2026-12-29", "es", ""]
 ]}
