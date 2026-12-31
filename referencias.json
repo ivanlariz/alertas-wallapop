@@ -1,4 +1,4 @@
-{"ultima": 1798646359, "ventas": [
+{"ultima": 1798733921, "ventas": [
 ["3ds", "Donkey Kong Country Returns 3D Nintendo 3DS", 16.0, "2026-11-18", "es", ""],
 ["3ds", "Megaman Legacy Collection Nintendo 3DS", 35.0, "2026-11-11", "es", ""],
 ["3ds", "Pokémon: Zafiro Alfa", 40.0, "2026-12-16", "fr", "PAL"],
@@ -297,5 +297,19 @@
 ["sw", "Hyrule Warriors: Definitive Edition Switch", 38.0, "2026-12-29", "es", ""],
 ["snes", "Nintendo Super Nintendo Classic Mini", 129.0, "2026-12-29", "es", ""],
 ["sw", "Cotton Guardian Force Saturn Tribute Switch", 29.0, "2026-12-29", "es", ""],
-["mcd", "Tomcat Alley Mega-CD", 39.0, "2026-12-29", "es", ""]
+["mcd", "Tomcat Alley Mega-CD", 39.0, "2026-12-29", "es", ""],
+["md", "Ms. Pac-Man Sega Megadrive", 29.95, "2026-12-31", "es", ""],
+["gb", "Juego Kwirk para Nintendo Game Boy", 15.0, "2026-12-31", "es", "PAL España"],
+["saturn", "Panzer Dragoon Saga Sega Saturn 4 Discos", 600.0, "2026-12-31", "es", ""],
+["md", "Kid Chameleon (Sega Mega Drive)", 20.0, "2026-12-30", "es", "PAL España"],
+["wii", "Mario Kart con volantes - Wii", 26.0, "2026-12-30", "es", ""],
+["snes", "WWF Raw Super Nintendo", 25.0, "2026-12-31", "es", ""],
+["snes", "International Superstar Soccer (SNES)", 119.0, "2026-12-31", "es", ""],
+["snes", "Mario Paint Super Nintendo", 49.0, "2026-12-31", "es", ""],
+["vita", "Resistance: Burning Skies PS Vita", 18.0, "2026-12-31", "es", ""],
+["n64", "Copa del Mundo: Francia 98 Nintendo 64", 29.0, "2026-12-30", "es", ""],
+["n64", "Ridge Racer 64 (Nintendo 64)", 69.0, "2026-12-30", "es", ""],
+["n64", "Starshot: Space Circus Fever (Nintendo 64)", 42.0, "2026-12-30", "es", ""],
+["snes", "Dragon Ball Z Super Nintendo", 99.0, "2026-12-30", "es", ""],
+["snes", "Jurassic Park (Super Nintendo)", 99.0, "2026-12-30", "es", ""]
 ]}
