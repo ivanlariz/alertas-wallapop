@@ -1,4 +1,4 @@
-{"ultima": 1798733921, "ventas": [
+{"ultima": 1798821291, "ventas": [
 ["3ds", "Donkey Kong Country Returns 3D Nintendo 3DS", 16.0, "2026-11-18", "es", ""],
 ["3ds", "Megaman Legacy Collection Nintendo 3DS", 35.0, "2026-11-11", "es", ""],
 ["3ds", "Pokémon: Zafiro Alfa", 40.0, "2026-12-16", "fr", "PAL"],
@@ -311,5 +311,8 @@
 ["n64", "Ridge Racer 64 (Nintendo 64)", 69.0, "2026-12-30", "es", ""],
 ["n64", "Starshot: Space Circus Fever (Nintendo 64)", 42.0, "2026-12-30", "es", ""],
 ["snes", "Dragon Ball Z Super Nintendo", 99.0, "2026-12-30", "es", ""],
-["snes", "Jurassic Park (Super Nintendo)", 99.0, "2026-12-30", "es", ""]
+["snes", "Jurassic Park (Super Nintendo)", 99.0, "2026-12-30", "es", ""],
+["3ds", "Juego Pokémon Y para Nintendo 3DS", 30.0, "2026-12-31", "es", ""],
+["sw", "Pikmin 4 Nintendo Switch", 35.0, "2027-01-01", "es", ""],
+["sw", "Another World / Flashback Switch", 29.0, "2026-12-31", "es", "PAL España"]
 ]}
